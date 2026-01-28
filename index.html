@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Cost Simulation | Yuai-kai</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">Strategic CFO AI</div>
+            <h1>利益構造改革シミュレーション</h1>
+            <p>Manufacturing Process Re-definition Model</p>
+        </header>
+
+        <main>
+            <div class="top-section">
+                <section class="input-panel">
+                    <h2>📊 パラメータ設定 (Parameters)</h2>
+                    <div class="input-stack">
+                        <div class="input-group">
+                            <h3>現状 (Current State)</h3>
+                            <div class="row">
+                                <label>生産高 (Revenue) <input type="text" id="currentRevenue" value="473,437,273"></label>
+                                <label>
+                                    人件費 (Labor) <span id="currentRatioDisplay" class="ratio-tag">--%</span>
+                                    <input type="text" id="currentLabor" value="345,043,563">
+                                </label>
+                            </div>
+                            <label>事務費 (Admin) <input type="text" id="currentAdmin" value="26,500,820"></label>
+                        </div>
+
+                        <div class="input-group highlight">
+                            <h3>目標・戦略 (Target Strategy)</h3>
+                            <div class="row">
+                                <label>目標生産高 <input type="text" id="targetRevenue" value="510,000,000"></label>
+                                <label>
+                                    目標人件費率 <span class="sub-label">(目標: 潤青会ベンチマーク 68.7%)</span>
+                                    <input type="number" id="targetLaborRatio" value="68.7" step="0.1">
+                                </label>
+                            </div>
+                            <label>戦略変動費 (Fee) <input type="text" id="strategicFee" value="6,000,000"></label>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="analysis-panel">
+                    <div class="glass-panel">
+                        <h3>💡 利益構造改革レポート (Yield Improvement)</h3>
+                        <p id="yieldAnalysisText">Calculating strategy...</p>
+                    </div>
+                </section>
+            </div>
+
+            <section class="dashboard">
+                <div class="kpi-cards">
+                    <div class="card" id="labor-gap-card">
+                        <h3>理想的人件費ギャップ</h3>
+                        <div class="value" id="laborGapDisplay">Calculating...</div>
+                        <div class="subtext">固定費(昇給)許容枠</div>
+                    </div>
+                    <div class="card premium" id="bonus-pool-card">
+                        <h3>決算賞与 原資総枠</h3>
+                        <div class="value" id="bonusPoolDisplay">Calculating...</div>
+                        <div class="subtext">利益処分による戦略還元</div>
+                    </div>
+                    <div class="card" id="bpo-budget-card">
+                        <h3>BPO投資余力</h3>
+                        <div class="value" id="bpoBudgetDisplay">Calculating...</div>
+                        <div class="subtext">事務費率維持による創出額</div>
+                    </div>
+                </div>
+
+                <div class="comparison-section">
+                    <div class="chart-container">
+                        <canvas id="costChart"></canvas>
+                    </div>
+                    <div class="table-container">
+                        <h3>標準原価管理 P/L対照表</h3>
+                        <table class="cost-table">
+                            <thead>
+                                <tr>
+                                    <th>費目 (Item)</th>
+                                    <th>現状 (Actual)</th>
+                                    <th>目標標準 (Target)</th>
+                                    <th>差異 (Diff)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comparisonTableBody">
+                                <!-- JS will populate this -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
